@@ -33,3 +33,12 @@ test('curso direto, progresso e persistência',async({page})=>{
  await expect(page.locator('.learn-stats')).toContainText('0 de 10');
  expect(errors).toEqual([]);
 });
+
+test('versão original 4.0 permanece independente',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/original/');
+ await expect(page).toHaveTitle('Venancio Arpeggiator 4.0');
+ await expect(page.locator('nav').getByRole('button',{name:'Aprender',exact:true})).toHaveCount(0);
+ await expect(page.locator('nav button')).toHaveCount(5);
+ expect(errors).toEqual([]);
+});

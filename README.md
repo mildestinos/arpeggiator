@@ -8,6 +8,10 @@
 
 **https://mildestinos.github.io/arpeggiator/**
 
+### [Abrir versão original 4.0 — sem alterações](https://mildestinos.github.io/arpeggiator/original/)
+
+A versão 4.0 é o HTML original enviado por Felipe Venâncio, preservado byte a byte, sem os recursos ou créditos adicionados ao Studio 5.0. As duas versões ficam disponíveis em endereços distintos.
+
 Abra o link no computador ou celular, sem baixar ou instalar nada. Toque no botão de reprodução ou nos controles do instrumento para habilitar o áudio. Use um navegador moderno.
 
 **[Comece o curso prático — 10 exercícios](https://mildestinos.github.io/arpeggiator/#aprender)** · [Guia de exercícios no GitHub](docs/EXERCICIOS.md) · [Guia Studio 5.0](docs/STUDIO-5.md).

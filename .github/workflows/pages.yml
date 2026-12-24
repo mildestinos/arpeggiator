@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html manifest.json service-worker.js .nojekyll _site/
-          cp -r css src assets _site/
+          cp -r css src assets original _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

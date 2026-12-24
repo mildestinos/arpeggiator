@@ -1,5 +1,10 @@
 # Histórico
 
+## Publicação da versão original 4.0
+
+- Versão original disponibilizada em [endereço separado](https://mildestinos.github.io/arpeggiator/original/), com integridade verificada.
+- Studio 5.0 preservado no endereço principal.
+
 ## 5.0.2 — Aprender
 
 - Aba de aprendizagem com dez exercícios progressivos (80 minutos), organizados em três níveis.

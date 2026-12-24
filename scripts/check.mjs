@@ -1,5 +1,6 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { Script } from 'node:vm';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 const root=new URL('../',import.meta.url);
 const read=p=>readFileSync(new URL(p,root),'utf8');
@@ -11,3 +12,7 @@ for(const [,href] of html.matchAll(/(?:src|href)="([^"]+)"/g)){if(/^https?:|^#|^
 const manifest=JSON.parse(read('manifest.json'));
 for(const icon of manifest.icons)if(!existsSync(fileURLToPath(new URL(icon.src,root))))throw Error('Ícone ausente: '+icon.src);
 console.log('Referências e manifesto validados.');
+
+const originalHash=createHash('sha256').update(readFileSync(new URL('original/index.html',root))).digest('hex');
+if(originalHash!=='7fbeb22857749ec7e7a061d41dcc22e196e46a097d7ddf3d15bd2ee86524d98e')throw Error('O HTML original foi alterado.');
+console.log('Versão 4.0 original: integridade confirmada.');
