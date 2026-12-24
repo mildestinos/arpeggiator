@@ -1,8 +1,20 @@
 # Venancio Arpeggiator Studio 5.0
 
-Instrumento digital em português para navegador. A nova edição reorganiza a versão 4.0, preserva o motor musical original e adiciona ferramentas de edição visual e gestão de projetos.
+**Instrumento musical digital de Felipe Venâncio, para exploração sonora, performance e organização de projetos diretamente no navegador.** O Studio reúne arpejador, sintetizador, sequenciador, mixer, automação XY, cenas e edição de MIDI importado.
 
-## Executar
+## ▶ Teste agora — online e gratuito
+
+### [Abrir Venancio Arpeggiator Studio 5.0](https://mildestinos.github.io/arpeggiator/)
+
+**https://mildestinos.github.io/arpeggiator/**
+
+Abra o link no computador ou celular, sem baixar ou instalar nada. Toque no botão de reprodução ou nos controles do instrumento para habilitar o áudio. Use um navegador moderno.
+
+Quer conhecer os recursos? Veja o [guia de uso](docs/GUIA-DE-USO.md) e o [guia Studio 5.0](docs/STUDIO-5.md).
+
+**Autor:** Felipe Venâncio · **Contato:** [felipevenancio@gmail.com](mailto:felipevenancio@gmail.com)
+
+## Executar localmente (opcional)
 
 ```bash
 git clone https://github.com/mildestinos/arpeggiator.git
@@ -66,7 +78,7 @@ Para executar o teste de interface, instale opcionalmente o Playwright (`npm ins
 
 ## Publicação
 
-O endereço esperado após habilitar o GitHub Pages é <https://mildestinos.github.io/arpeggiator/>. A hospedagem é estática. Com acesso administrativo ao repositório, selecione **Settings → Pages → Source → GitHub Actions** para usar o fluxo de publicação automatizada; execute **Actions → Publicar Studio no GitHub Pages → Run workflow**. Alternativamente, selecione deploy por branch `main`, pasta raiz. O site só estará online depois que o Pages for habilitado e a publicação concluída.
+O Studio está publicado no GitHub Pages: <https://mildestinos.github.io/arpeggiator/>. A hospedagem é estática, e novas alterações em `main` disparam o fluxo automático de publicação. O status pode ser acompanhado na aba [Actions](https://github.com/mildestinos/arpeggiator/actions). Para publicar manualmente, use **Actions → Publicar Studio no GitHub Pages → Run workflow**.
 
 ## Dados e licenças
 

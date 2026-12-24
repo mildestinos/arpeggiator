@@ -52,3 +52,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 :root[data-layout=compact] main{max-width:660px}
 @media(max-width:550px){main{padding-inline:9px}nav button{font-size:12px;padding-inline:11px}.studio-card{padding:12px}.studio-toolbar{gap:5px}.studio-project-name{max-width:36%;font-size:12px}.studio-toolbar .studio-field{font-size:10px}.studio-toolbar select{font-size:11px}.studio-list-row{flex-wrap:wrap}.studio-list-row>div{flex:1 1 100%}.studio-actions{align-items:stretch}.studio-actions>*{flex:1 1 42%;min-width:0}.studio-meters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Créditos e contato, fora das abas de trabalho. */
+.studio-footer{max-width:1250px;margin:8px auto 0;padding:22px 28px 32px;border-top:1px solid #344458;display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--mute);font-size:12px;box-sizing:border-box;user-select:text}
+.studio-footer>div{display:flex;flex-direction:column;gap:4px;min-width:0}.studio-footer strong{font-size:13px;color:var(--ink)}.studio-footer a{color:var(--acc);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.studio-footer a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(max-width:550px){.studio-footer{padding:16px 14px 24px;gap:14px;align-items:flex-start;flex-direction:column}}
+:root[data-layout=compact] .studio-footer{max-width:660px}

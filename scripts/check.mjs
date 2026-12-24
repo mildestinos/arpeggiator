@@ -7,7 +7,7 @@ const html=read('index.html');
 const js=[...html.matchAll(/<script\s+src="([^"]+)"[^>]*><\/script>/g)].map(m=>m[1]);
 if(js.length!==4)throw Error('Esperados quatro scripts externos.');
 for(const f of [...js,'service-worker.js']) {new Script(read(f),{filename:f});console.log('OK',f)}
-for(const [,href] of html.matchAll(/(?:src|href)="([^"]+)"/g)){if(/^https?:|^#|^data:/.test(href))continue;if(!existsSync(fileURLToPath(new URL(href,root))))throw Error('Referência ausente: '+href)}
+for(const [,href] of html.matchAll(/(?:src|href)="([^"]+)"/g)){if(/^https?:|^#|^data:|^mailto:/.test(href))continue;if(!existsSync(fileURLToPath(new URL(href,root))))throw Error('Referência ausente: '+href)}
 const manifest=JSON.parse(read('manifest.json'));
 for(const icon of manifest.icons)if(!existsSync(fileURLToPath(new URL(icon.src,root))))throw Error('Ícone ausente: '+icon.src);
 console.log('Referências e manifesto validados.');

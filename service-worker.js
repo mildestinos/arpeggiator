@@ -1,4 +1,4 @@
-const CACHE='venancio-studio-v5.0.0';
+const CACHE='venancio-studio-v5.0.1';
 const PREFIX='venancio-studio-';
 const FILES=['./','./index.html','./css/base.css','./css/studio.css','./src/lamejs-1.2.1.js','./src/engine.js','./src/midi-tools.js','./src/studio.js','./manifest.json','./assets/icon-192.png','./assets/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));

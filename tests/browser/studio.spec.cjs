@@ -3,6 +3,8 @@ test('abas, biblioteca, favoritos e layout sem ativar áudio',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/');
  await expect(page).toHaveTitle('Venancio Arpeggiator Studio 5.0');
+ await expect(page.locator('footer')).toContainText('Autor: Felipe Venâncio');
+ await expect(page.locator('footer').getByRole('link',{name:'felipevenancio@gmail.com'})).toHaveAttribute('href','mailto:felipevenancio@gmail.com');
  for(const name of ['Tocar','Arpejo','Ritmo','Mixer','Música','Biblioteca','MIDI']){
   const button=page.locator('nav').getByRole('button',{name,exact:true});await button.click();await expect(button).toHaveAttribute('aria-pressed','true');
  }

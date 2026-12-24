@@ -1,5 +1,11 @@
 # Histórico
 
+## 5.0.1 — Apresentação e créditos
+
+- Link de teste online destacado no README e na documentação.
+- Créditos de autoria e contato no rodapé; metadados para compartilhamento.
+- Renovação do cache PWA para disponibilizar as atualizações.
+
 ## 5.0.0 — Studio
 
 - Separação de HTML, CSS, codificador MP3 original, motor original e módulos adicionais.

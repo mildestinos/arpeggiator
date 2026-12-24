@@ -1,5 +1,9 @@
 # Studio 5.0 — novidades
 
+**[Abrir e testar o Venancio Studio 5.0 online](https://mildestinos.github.io/arpeggiator/)** — sem instalação.
+
+Autor: Felipe Venâncio · Contato: [felipevenancio@gmail.com](mailto:felipevenancio@gmail.com).
+
 ## Espaço de trabalho
 
 Selecione Automática, Studio ou Compacta na barra superior. O modo Studio amplia a interface em telas largas; em celulares ela permanece adaptativa. As cinco abas originais continuam disponíveis e foram adicionadas Biblioteca e MIDI.
