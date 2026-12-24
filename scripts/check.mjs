@@ -21,3 +21,7 @@ const simple=read('simples/index.html');
 for(const [,body] of simple.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(body,{filename:'simples/index.html'});
 for(const sample of ['violao.mp3','baixo.mp3'])if(readFileSync(new URL('simples/samples/'+sample,root)).length<1000)throw Error('Amostra ausente ou inválida: '+sample);
 console.log('Versão Simples: scripts e amostras validados.');
+const simpleManifest=JSON.parse(read('simples/manifest.json'));
+for(const icon of simpleManifest.icons) if(!existsSync(fileURLToPath(new URL('simples/'+icon.src,root))))throw Error('Ícone Simples ausente');
+new Script(read('simples/service-worker.js'),{filename:'simples/service-worker.js'});
+console.log('PWA Simples: manifesto, ícones e worker validados.');

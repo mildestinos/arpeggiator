@@ -13,3 +13,8 @@ samples/
 playwright-report/
 test-results/
 _site/
+
+mobile/www/
+mobile/android/
+mobile/ios/
+mobile/node_modules/

@@ -5,6 +5,10 @@
 <title>Venancio Arpeggiator · Simples</title>
 <meta name="claude:search" content="Venancio Arpeggiator: sintetizador arpejador para tocar no celular, direto no navegador. Toque em notas para montar um acorde, arraste o dedo para mudar brilho e eco, escolha padrão, oitavas, velocidade e timbre, e junte uma batida de bumbo e caixa e um rolling bass. O tom, maior ou menor, define as notas do arpejo. Visual minimalista, um brinquedo sonoro ou synth arpeggiator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1c1c1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
 <style>
 /* minimalista: um acento, muito ar, tudo ao alcance do polegar */
 :root{--bg:#f3f2ee;--surf:#e6e4de;--ink:#1c1c1a;--mute:#6d6b64;--acc:#e4572e;--on:#fff}
@@ -99,6 +103,8 @@ h1{position:absolute;left:0;top:0;white-space:nowrap;font-size:14px;font-weight:
 #sets{flex-wrap:wrap} #sets button{flex:1 1 28%;font-size:12px;height:29px}
 .simple-footer{text-align:center;color:var(--mute);font-size:11px;padding:3px 0;line-height:1.4}
 .simple-footer a{color:inherit}
+#install-app{padding:7px 12px;margin:4px 0;background:var(--ink);color:var(--bg)}
+#install-help{display:block;margin:4px 0}
 main{height:auto;min-height:100dvh}#top{flex:1 1 64px}#pad{flex:1 1 100px}
 #sample-status{font-size:11px;color:var(--mute);text-align:center}
 #samp{gap:4px}
@@ -126,7 +132,9 @@ main{height:auto;min-height:100dvh}#top{flex:1 1 64px}#pad{flex:1 1 100px}
 <div class="row"><span class="lab">grau</span><div class="seg" id="degrees" role="group" aria-label="Grau do campo harmônico"></div></div>
 <div class="row" id="samp"><span class="lab">sample</span><button id="sload">carregar</button><button id="splay" disabled>▶ sortear</button><button id="sstop" disabled aria-label="Parar sample">■</button><button id="sclear" disabled>limpar</button><input id="sfile" type="file" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a" multiple hidden></div>
 <div class="row" id="mem" role="group" aria-label="Presets salvos"><button id="save" aria-pressed="false">Salvar</button></div>
-<footer class="simple-footer">Felipe Venâncio · <a href="mailto:felipevenancio@gmail.com">Contato</a><br><span>Instrumentos: amostras geradas por IA</span></footer>
+<footer class="simple-footer">Felipe Venâncio · <a href="mailto:felipevenancio@gmail.com">Contato</a><br><span>Instrumentos: amostras geradas por IA</span><br>
+<button id="install-app" type="button" hidden>Instalar aplicativo</button>
+<span id="install-help" hidden role="status"></span></footer>
 </main>
 
 <style>
@@ -1040,7 +1048,19 @@ async function stopRec(){
 }
 $('#rec').onclick = () => rec.on ? stopRec() : startRec();
 // dentro do Claude o download passa pela capacidade da página; em arquivo aberto direto, pelo navegador
-function browserDownload(blob = rec.mp3, name = 'venancio-arpeggiator.mp3'){
+async function browserDownload(blob = rec.mp3, name = 'venancio-arpeggiator.mp3'){
+  if (!blob) return;
+  if (window.Capacitor?.isNativePlatform?.()){
+    try{
+      const base64=await new Promise((resolve,reject)=>{
+        const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=reject;reader.readAsDataURL(blob);
+      });
+      const {Filesystem,Share}=window.Capacitor.Plugins;
+      const result=await Filesystem.writeFile({path:name,data:base64,directory:'CACHE'});
+      await Share.share({title:name,files:[result.uri],dialogTitle:'Salvar ou compartilhar'});
+    }catch(_){say('Não foi possível compartilhar o arquivo');}
+    return;
+  }
   const url = URL.createObjectURL(blob), link = document.createElement('a');
   link.href = url; link.download = name;
   document.body.append(link); link.click(); link.remove();
@@ -1282,6 +1302,25 @@ $('#random').addEventListener('click',updateInstrumentStatus);
 $('#mem').addEventListener('click',updateInstrumentStatus);
 loadInstrumentBank().catch(()=>{instrumentsLoaded=true;updateInstrumentStatus();});
 loadSaved();
+const installButton=$('#install-app'), installHelp=$('#install-help');
+let installPrompt;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(!window.Capacitor?.isNativePlatform?.()){
+  installButton.hidden=standalone();
+  window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.hidden=false;});
+  window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.hidden=true;installHelp.hidden=true;});
+  installButton.onclick=async()=>{
+    if(installPrompt){
+      const prompt=installPrompt;installPrompt=null;
+      await prompt.prompt();const choice=await prompt.userChoice;
+      if(choice.outcome==='accepted'){installButton.hidden=true;installHelp.hidden=true;}
+    }else{
+      installHelp.textContent='Android: menu do Chrome → Instalar aplicativo. iPhone: Safari → Compartilhar → Adicionar à Tela de Início.';
+      installHelp.hidden=false;
+    }
+  };
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{});
+}
 
 // pad XY
 const pad = $('#pad'), clamp = v => Math.max(0, Math.min(1, v));

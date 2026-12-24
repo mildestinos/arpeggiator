@@ -1,0 +1,6 @@
+{
+  "appId": "com.venancio.arpeggiator",
+  "appName": "Venancio Arpeggiator",
+  "webDir": "www",
+  "android": {"allowMixedContent":false}
+}

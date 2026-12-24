@@ -35,3 +35,8 @@
 ## 4.0 — versão inicial no repositório
 
 - Importação integral do HTML original e documentação em português.
+
+## Aplicativo móvel
+- PWA independente da versão Simples, manifesto, ícones, cache offline e instruções de instalação.
+- Capacitor 7 com empacotamento local e compartilhamento nativo das exportações.
+- Workflow para APK Android debug, verificação SHA256, artefato e GitHub Releases.

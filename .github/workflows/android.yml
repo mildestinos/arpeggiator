@@ -1,0 +1,73 @@
+name: Gerar aplicativo Android
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'simples/**'
+      - 'mobile/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android-apk
+  cancel-in-progress: false
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Preparar versão Simples
+        run: |
+          node scripts/check.mjs
+          node mobile/prepare-web.mjs
+      - name: Instalar Capacitor
+        working-directory: mobile
+        run: npm install --no-audit --no-fund
+      - name: Criar projeto Android
+        working-directory: mobile
+        run: |
+          npx cap add android
+          npx cap sync android
+          # Ícone do projeto em todas as densidades e sem ícone adaptativo padrão.
+          for d in android/app/src/main/res/mipmap-*; do
+            if [ -f "$d/ic_launcher.png" ]; then
+              cp www/assets/icon-512.png "$d/ic_launcher.png"
+              cp www/assets/icon-512.png "$d/ic_launcher_round.png"
+            fi
+          done
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+      - name: Compilar APK de teste
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+      - name: Verificar e preparar instalador
+        run: |
+          mkdir -p dist
+          cp mobile/android/app/build/outputs/apk/debug/app-debug.apk dist/Venancio-Arpeggiator-Android.apk
+          unzip -tq dist/Venancio-Arpeggiator-Android.apk
+          unzip -l dist/Venancio-Arpeggiator-Android.apk | grep 'assets/public/index.html'
+          unzip -l dist/Venancio-Arpeggiator-Android.apk | grep 'assets/public/samples/violao.mp3'
+          unzip -l dist/Venancio-Arpeggiator-Android.apk | grep 'assets/public/samples/baixo.mp3'
+          cd dist
+          sha256sum Venancio-Arpeggiator-Android.apk > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Venancio-Arpeggiator-Android
+          path: dist/
+          if-no-files-found: error
+      - name: Publicar instalador no GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="android-preview-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$TAG" dist/Venancio-Arpeggiator-Android.apk dist/SHA256SUMS.txt --target "$GITHUB_SHA" --title "Venancio Arpeggiator Android — teste $GITHUB_RUN_NUMBER" --notes "APK debug para instalação e avaliação em Android. Contém a versão Simples e suas amostras locais. Não é uma publicação na Google Play. Atualizações podem exigir desinstalar a compilação anterior devido à assinatura de teste."

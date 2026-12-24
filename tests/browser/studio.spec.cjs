@@ -56,3 +56,12 @@ test('versão Simples carrega banco de instrumentos sem iniciar reprodução',as
  await expect(page.getByRole('button',{name:'Tocar',exact:true})).toBeVisible();
  expect(errors).toEqual([]);
 });
+
+test('PWA Simples possui manifesto e controle de instalação',async({page})=>{
+ await page.goto('/simples/');
+ await expect(page.locator('link[rel=manifest]')).toHaveAttribute('href','./manifest.json');
+ await expect(page.getByRole('button',{name:'Instalar aplicativo'})).toBeVisible();
+ const manifest=await page.request.get('/simples/manifest.json');
+ expect(manifest.ok()).toBeTruthy();
+ expect((await manifest.json()).display).toBe('standalone');
+});

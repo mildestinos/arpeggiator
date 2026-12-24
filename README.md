@@ -13,6 +13,15 @@
 
 **Autor:** Felipe Venâncio · **Contato:** [felipevenancio@gmail.com](mailto:felipevenancio@gmail.com)
 
+## Instalar no celular
+
+- **Android (APK de teste):** [baixar o instalador](https://github.com/mildestinos/arpeggiator/releases/latest/download/Venancio-Arpeggiator-Android.apk) · [ver versões e checksum](https://github.com/mildestinos/arpeggiator/releases). O download fica disponível após a primeira compilação Android bem-sucedida. Não exige VS Code ou Android Studio.
+- **Android/iPhone (PWA):** abra a [versão Simples](https://mildestinos.github.io/arpeggiator/simples/) e use **Instalar aplicativo**. No iPhone, Safari → Compartilhar → Adicionar à Tela de Início. Após o primeiro carregamento completo, a versão Simples pode abrir offline.
+- O APK contém as amostras locais e a interface Simples; a exportação nativa usa o compartilhamento do sistema.
+- APK debug para avaliação, não publicação em loja. Atualizações podem exigir desinstalar a versão de teste anterior (a assinatura poderá mudar, e dados locais serão perdidos). Para Google Play e App Store é necessária assinatura de distribuição e conta do titular.
+
+**[Guia de instalação e compilação automatizada](docs/APP-MOBILE.md)** · [Builds Android](https://github.com/mildestinos/arpeggiator/actions/workflows/android.yml).
+
 ## Sobre as versões
 
 - **Simples:** interface baseada no HTML 3.5 do autor, com amostras de violão e baixo geradas por IA (não gravações físicas). Selecione **Instrumentos**, escolha um timbre e toque as notas. Os sets de síntese originais e o carregamento de arquivos próprios continuam disponíveis. O Randomizer respeita o set escolhido. Não há API externa de áudio durante o uso.
