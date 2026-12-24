@@ -5,7 +5,7 @@ const root=new URL('../',import.meta.url);
 const read=p=>readFileSync(new URL(p,root),'utf8');
 const html=read('index.html');
 const js=[...html.matchAll(/<script\s+src="([^"]+)"[^>]*><\/script>/g)].map(m=>m[1]);
-if(js.length!==4)throw Error('Esperados quatro scripts externos.');
+if(js.length!==5)throw Error('Esperados cinco scripts externos.');
 for(const f of [...js,'service-worker.js']) {new Script(read(f),{filename:f});console.log('OK',f)}
 for(const [,href] of html.matchAll(/(?:src|href)="([^"]+)"/g)){if(/^https?:|^#|^data:|^mailto:/.test(href))continue;if(!existsSync(fileURLToPath(new URL(href,root))))throw Error('Referência ausente: '+href)}
 const manifest=JSON.parse(read('manifest.json'));

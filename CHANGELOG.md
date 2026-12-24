@@ -1,5 +1,11 @@
 # Histórico
 
+## 5.0.2 — Aprender
+
+- Aba de aprendizagem com dez exercícios progressivos (80 minutos), organizados em três níveis.
+- Navegação para os módulos, acompanhamento de progresso local e reinício independente dos projetos.
+- Guia de exercícios no GitHub, link direto no README e testes de navegação e persistência.
+
 ## 5.0.1 — Apresentação e créditos
 
 - Link de teste online destacado no README e na documentação.

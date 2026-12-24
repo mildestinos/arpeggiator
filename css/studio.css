@@ -58,3 +58,20 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .studio-footer>div{display:flex;flex-direction:column;gap:4px;min-width:0}.studio-footer strong{font-size:13px;color:var(--ink)}.studio-footer a{color:var(--acc);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.studio-footer a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(max-width:550px){.studio-footer{padding:16px 14px 24px;gap:14px;align-items:flex-start;flex-direction:column}}
 :root[data-layout=compact] .studio-footer{max-width:660px}
+
+/* Curso guiado: cartões de exercícios e progresso local. */
+.learn-stats{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink)}
+.learn-progress{width:100%;height:12px;accent-color:var(--acc);border-radius:8px;overflow:hidden}
+.learn-module{display:flex;flex-direction:column;gap:12px;min-width:0}
+.learn-module>h2{font-size:17px;margin:8px 0 0;color:var(--ink)}
+.learn-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.learn-lesson h3{font-size:15px;color:var(--ink);line-height:1.35}
+.learn-lesson{justify-content:space-between}
+.learn-meta{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:12px}
+.learn-steps{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:6px;color:var(--ink);font-size:13px;line-height:1.55}
+.learn-result{border-left:2px solid var(--acc);background:#142b29;padding:9px 12px;border-radius:5px;color:var(--ink);font-size:12px}
+.learn-result p{margin-top:4px;color:#c1d4d0}
+.learn-done{border-color:var(--acc)}
+.learn-storage{color:var(--mute)}
+.learn-doc-link{align-self:center;text-align:center;color:var(--acc);text-decoration:underline;padding:8px;font-size:13px}
+@media(min-width:900px){:root:not([data-layout=compact]) .learn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -10,9 +10,13 @@
 
 Abra o link no computador ou celular, sem baixar ou instalar nada. Toque no botão de reprodução ou nos controles do instrumento para habilitar o áudio. Use um navegador moderno.
 
-Quer conhecer os recursos? Veja o [guia de uso](docs/GUIA-DE-USO.md) e o [guia Studio 5.0](docs/STUDIO-5.md).
+**[Comece o curso prático — 10 exercícios](https://mildestinos.github.io/arpeggiator/#aprender)** · [Guia de exercícios no GitHub](docs/EXERCICIOS.md) · [Guia Studio 5.0](docs/STUDIO-5.md).
 
 **Autor:** Felipe Venâncio · **Contato:** [felipevenancio@gmail.com](mailto:felipevenancio@gmail.com)
+
+## Aprender
+
+A aba **Aprender** reúne dez exercícios progressivos (80 minutos), navegação para os módulos e progresso salvo no navegador. O guia completo também está disponível em [docs/EXERCICIOS.md](docs/EXERCICIOS.md).
 
 ## Executar localmente (opcional)
 
@@ -40,6 +44,17 @@ Acesse <http://localhost:8000>. No Windows, use `py -m http.server 8000` se nece
 
 O importador MIDI **não reproduz o arquivo, não cria notas e não altera seus tempos**. Permite revisar e editar pares completos de eventos existentes e exportar o arquivo com as modificações. Use somente arquivos próprios, licenciados ou autorizados. WAV por instrumento, MP3 da sessão e MIDI da execução permanecem disponíveis nos controles originais.
 
+## Evolução do original 4.0
+
+- HTML único reorganizado em estilos, motor preservado e módulos separados.
+- Interface adaptativa desktop/celular e biblioteca de projetos e timbres favoritos.
+- Timeline de cenas, edição visual de automação XY, importação e edição de eventos MIDI existentes.
+- Medidores e espectro do mixer, MIDI Learn e suporte a instalação PWA/cache offline.
+- Área Aprender com exercícios, documentação técnica e controle local de progresso.
+- Repositório público, histórico de versões, testes automatizados, GitHub Pages e créditos de Felipe Venâncio.
+
+O motor musical e as funcionalidades originais foram preservados.
+
 ## Arquitetura
 
 ```text
@@ -50,6 +65,7 @@ src/engine.js            # motor original e interface da 4.0
 src/lamejs-1.2.1.js      # codificador de terceiros incorporado
 src/midi-tools.js        # parser/editor de MIDI importado
 src/studio.js            # biblioteca, timeline, controles e análise visual
+src/learning.js          # curso prático e progresso local
 service-worker.js
 manifest.json
 assets/
@@ -60,6 +76,7 @@ tests/
 
 ## Documentação
 
+- [Curso prático — 10 exercícios](docs/EXERCICIOS.md)
 - [Guia de uso](docs/GUIA-DE-USO.md)
 - [Arquitetura](docs/ARQUITETURA.md)
 - [Guia das novidades Studio](docs/STUDIO-5.md)
