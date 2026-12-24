@@ -1,26 +1,27 @@
-# Venancio Arpeggiator Studio 5.0
+# Venancio Arpeggiator
 
-**Instrumento musical digital de Felipe Venâncio, para exploração sonora, performance e organização de projetos diretamente no navegador.** O Studio reúne arpejador, sintetizador, sequenciador, mixer, automação XY, cenas e edição de MIDI importado.
+**Instrumento musical digital de Felipe Venâncio, para tocar e explorar sons diretamente no navegador.**
 
-## ▶ Teste agora — online e gratuito
+## ▶ Teste agora — escolha sua versão
 
-### [Abrir Venancio Arpeggiator Simples](https://mildestinos.github.io/arpeggiator/simples/)
+| **Simples** (base 3.5) | **Studio 5.0** | **Original 4.0** |
+| :---: | :---: | :---: |
+| [▶ ABRIR SIMPLES](https://mildestinos.github.io/arpeggiator/simples/) | [▶ ABRIR STUDIO](https://mildestinos.github.io/arpeggiator/) | [▶ ABRIR ORIGINAL](https://mildestinos.github.io/arpeggiator/original/) |
+| Interface compacta, timbres de violão e baixo | Recursos avançados e curso prático | HTML original, sem alterações |
 
-Interface baseada no HTML 3.5 do autor, com banco enxuto de amostras de violão e baixo geradas por IA (não gravações físicas). Selecione **Instrumentos**, escolha um timbre e toque as notas. Os sets de síntese originais continuam disponíveis. O Randomizer respeita o set escolhido. As amostras carregam localmente do mesmo site; não há API de áudio externa durante o uso. O carregamento de arquivos próprios continua disponível.
-
-### [Abrir Venancio Arpeggiator Studio 5.0](https://mildestinos.github.io/arpeggiator/)
-
-**https://mildestinos.github.io/arpeggiator/**
-
-### [Abrir versão original 4.0 — sem alterações](https://mildestinos.github.io/arpeggiator/original/)
-
-A versão 4.0 é o HTML original enviado por Felipe Venâncio, preservado byte a byte, sem os recursos ou créditos adicionados ao Studio 5.0. As versões ficam disponíveis em endereços distintos.
-
-Abra o link no computador ou celular, sem baixar ou instalar nada. Toque no botão de reprodução ou nos controles do instrumento para habilitar o áudio. Use um navegador moderno.
-
-**[Comece o curso prático — 10 exercícios](https://mildestinos.github.io/arpeggiator/#aprender)** · [Guia de exercícios no GitHub](docs/EXERCICIOS.md) · [Guia Studio 5.0](docs/STUDIO-5.md).
+**Gratuito, direto no navegador, sem instalação.** Funciona no computador e no celular.
 
 **Autor:** Felipe Venâncio · **Contato:** [felipevenancio@gmail.com](mailto:felipevenancio@gmail.com)
+
+## Sobre as versões
+
+- **Simples:** interface baseada no HTML 3.5 do autor, com amostras de violão e baixo geradas por IA (não gravações físicas). Selecione **Instrumentos**, escolha um timbre e toque as notas. Os sets de síntese originais e o carregamento de arquivos próprios continuam disponíveis. O Randomizer respeita o set escolhido. Não há API externa de áudio durante o uso.
+- **Studio 5.0:** arpejador, sintetizador, sequenciador, mixer, automação XY, cenas e edição de MIDI importado. Inclui biblioteca de projetos e curso prático.
+- **Original 4.0:** HTML original enviado por Felipe Venâncio, preservado byte a byte, sem os recursos ou créditos adicionados ao Studio 5.0.
+
+Use um navegador moderno e toque no botão de reprodução ou nos controles do instrumento para habilitar o áudio.
+
+**[Comece o curso prático — 10 exercícios](https://mildestinos.github.io/arpeggiator/#aprender)** · [Guia de exercícios no GitHub](docs/EXERCICIOS.md) · [Guia Studio 5.0](docs/STUDIO-5.md).
 
 ## Aprender
 
