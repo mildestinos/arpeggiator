@@ -10,3 +10,6 @@ node_modules/
 *.midi
 Venancio-projeto.json
 samples/
+playwright-report/
+test-results/
+_site/

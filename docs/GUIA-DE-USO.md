@@ -1,8 +1,10 @@
-# Guia de uso — Venancio Arpeggiator 4.0
+# Guia de uso — controles originais Venancio
+
+Para os novos recursos, consulte [Studio 5.0](STUDIO-5.md).
 
 ## Primeiro acesso
 
-Abra o instrumento no navegador. O som depende de uma interação explícita; comece com o volume baixo. Os controles de reprodução ficam no cabeçalho e as cinco abas organizam a interface. Consulte os indicadores de posição, acorde e estado.
+Abra o instrumento no navegador. O som depende de uma interação explícita; comece com o volume baixo. Os controles de reprodução ficam no cabeçalho e as cinco abas originais organizam a interface. Consulte os indicadores de posição, acorde e estado.
 
 ## Tocar
 

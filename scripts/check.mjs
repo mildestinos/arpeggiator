@@ -1,11 +1,13 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { Script } from 'node:vm';
-
-const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const blocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
-if (blocks.length !== 2) throw new Error('Esperados dois scripts incorporados no HTML original.');
-for (const [i, match] of blocks.entries()) {
-  new Script(match[1], { filename: 'index.html:script-' + (i + 1) });
-  console.log('Script ' + (i + 1) + ': sintaxe válida');
-}
-console.log('Verificação estática concluída; nenhum áudio foi executado.');
+import { fileURLToPath } from 'node:url';
+const root=new URL('../',import.meta.url);
+const read=p=>readFileSync(new URL(p,root),'utf8');
+const html=read('index.html');
+const js=[...html.matchAll(/<script\s+src="([^"]+)"[^>]*><\/script>/g)].map(m=>m[1]);
+if(js.length!==4)throw Error('Esperados quatro scripts externos.');
+for(const f of [...js,'service-worker.js']) {new Script(read(f),{filename:f});console.log('OK',f)}
+for(const [,href] of html.matchAll(/(?:src|href)="([^"]+)"/g)){if(/^https?:|^#|^data:/.test(href))continue;if(!existsSync(fileURLToPath(new URL(href,root))))throw Error('Referência ausente: '+href)}
+const manifest=JSON.parse(read('manifest.json'));
+for(const icon of manifest.icons)if(!existsSync(fileURLToPath(new URL(icon.src,root))))throw Error('Ícone ausente: '+icon.src);
+console.log('Referências e manifesto validados.');

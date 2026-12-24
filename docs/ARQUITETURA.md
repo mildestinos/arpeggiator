@@ -1,6 +1,6 @@
 # Arquitetura técnica
 
-A estratégia inicial conserva o arquivo original integralmente, sem refatorações funcionais.
+A versão 5.0 extrai os scripts e estilos do HTML original e mantém o motor musical no arquivo src/engine.js. Novos módulos ficam separados em src/studio.js e src/midi-tools.js.
 
 ## Stack
 
@@ -31,7 +31,7 @@ flowchart TD
 
 ## Organização do HTML
 
-O primeiro script contém a biblioteca de codificação MP3. O segundo contém a lógica do instrumento: campo harmônico, timbres, motor e agendamento, interface, presets, exportadores, samples, sequenciador, mixer, arranjo e persistência.
+O módulo lamejs-1.2.1.js contém a biblioteca de codificação MP3. engine.js contém a lógica do instrumento: campo harmônico, timbres, motor e agendamento, interface, presets, exportadores, samples, sequenciador, mixer, arranjo e persistência.
 
 O arquivo não necessita de CDN para obter esses scripts. Não há backend de aplicação nem banco de dados remoto na implementação fornecida.
 
@@ -47,4 +47,4 @@ Os dados do navegador são segregados por origem e perfil. O JSON é o mecanismo
 
 A validação estática usa Node.js para compilar os scripts sem executá-los. Testes manuais ainda devem cobrir áudio em desktop e mobile, estabilidade do transporte, exportações, MIDI externo e integridade dos backups.
 
-Sugestões de evolução (não implementadas nesta estruturação): modularizar a lógica por responsabilidade, definir testes de regressão, ampliar a acessibilidade e auditar a licença da dependência incorporada.
+A modularização externa foi concluída, mas o motor legado permanece em um arquivo para preservar dependências internas. Há testes de regressão estáticos e de MIDI, além de smoke tests de navegador preparados. Auditoria da licença e testes reais de áudio ainda são necessários.
