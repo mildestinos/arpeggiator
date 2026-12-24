@@ -1,3 +1,9 @@
+# Versão Simples (base 3.5)
+
+- Interface compacta do HTML 3.5 com dois timbres por amostra gerada por IA e sets originais.
+- Publicação em /simples/; originais e Studio preservados.
+- Créditos do autor e Randomizer respeitando o banco selecionado.
+
 # Histórico
 
 ## Publicação da versão original 4.0

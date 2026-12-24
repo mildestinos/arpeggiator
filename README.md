@@ -4,13 +4,17 @@
 
 ## ▶ Teste agora — online e gratuito
 
+### [Abrir Venancio Arpeggiator Simples](https://mildestinos.github.io/arpeggiator/simples/)
+
+Interface baseada no HTML 3.5 do autor, com banco enxuto de amostras de violão e baixo geradas por IA (não gravações físicas). Selecione **Instrumentos**, escolha um timbre e toque as notas. Os sets de síntese originais continuam disponíveis. O Randomizer respeita o set escolhido. As amostras carregam localmente do mesmo site; não há API de áudio externa durante o uso. O carregamento de arquivos próprios continua disponível.
+
 ### [Abrir Venancio Arpeggiator Studio 5.0](https://mildestinos.github.io/arpeggiator/)
 
 **https://mildestinos.github.io/arpeggiator/**
 
 ### [Abrir versão original 4.0 — sem alterações](https://mildestinos.github.io/arpeggiator/original/)
 
-A versão 4.0 é o HTML original enviado por Felipe Venâncio, preservado byte a byte, sem os recursos ou créditos adicionados ao Studio 5.0. As duas versões ficam disponíveis em endereços distintos.
+A versão 4.0 é o HTML original enviado por Felipe Venâncio, preservado byte a byte, sem os recursos ou créditos adicionados ao Studio 5.0. As versões ficam disponíveis em endereços distintos.
 
 Abra o link no computador ou celular, sem baixar ou instalar nada. Toque no botão de reprodução ou nos controles do instrumento para habilitar o áudio. Use um navegador moderno.
 

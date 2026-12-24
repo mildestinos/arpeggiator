@@ -16,3 +16,8 @@ console.log('Referências e manifesto validados.');
 const originalHash=createHash('sha256').update(readFileSync(new URL('original/index.html',root))).digest('hex');
 if(originalHash!=='7fbeb22857749ec7e7a061d41dcc22e196e46a097d7ddf3d15bd2ee86524d98e')throw Error('O HTML original foi alterado.');
 console.log('Versão 4.0 original: integridade confirmada.');
+
+const simple=read('simples/index.html');
+for(const [,body] of simple.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(body,{filename:'simples/index.html'});
+for(const sample of ['violao.mp3','baixo.mp3'])if(readFileSync(new URL('simples/samples/'+sample,root)).length<1000)throw Error('Amostra ausente ou inválida: '+sample);
+console.log('Versão Simples: scripts e amostras validados.');

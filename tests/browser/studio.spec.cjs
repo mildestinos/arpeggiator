@@ -42,3 +42,17 @@ test('versão original 4.0 permanece independente',async({page})=>{
  await expect(page.locator('nav button')).toHaveCount(5);
  expect(errors).toEqual([]);
 });
+
+test('versão Simples carrega banco de instrumentos sem iniciar reprodução',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/simples/');
+ await expect(page).toHaveTitle('Venancio Arpeggiator · Simples');
+ await expect(page.locator('#sample-status')).toHaveText('Timbre por amostra · IA');
+ await expect(page.locator('#presets').getByRole('button',{name:'Violão'})).toHaveAttribute('aria-pressed','true');
+ await page.locator('#presets').getByRole('button',{name:'Baixo',exact:true}).click();
+ await expect(page.locator('#sample-status')).toHaveText('Timbre por amostra · IA');
+ await page.locator('#sets').getByRole('button',{name:'Original',exact:true}).click();
+ await expect(page.locator('#presets').getByRole('button',{name:'Vidro'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Tocar',exact:true})).toBeVisible();
+ expect(errors).toEqual([]);
+});
